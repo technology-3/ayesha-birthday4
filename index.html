@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ayesha!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+
+        :root {
+            --primary-pink: #ffafbd;
+            --secondary-pink: #ffc3a0;
+            --cake-color: #fce4ec;
+            --frosting: #f06292;
+            --flame: #ffca28;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Falling Hearts --- */
+        .heart {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- Cake Container --- */
+        #cake-container {
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+        }
+
+        .show-cake {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+        }
+
+        /* --- Cake Design --- */
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            background: var(--cake-color);
+            border-radius: 10px 10px 0 0;
+            box-shadow: inset 0 -10px 0 var(--frosting);
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .cake-layer {
+            position: absolute;
+            width: 100%;
+            height: 40px;
+            background: #f8bbd0;
+            bottom: 40px;
+            box-shadow: inset 0 -5px 0 rgba(0,0,0,0.05);
+        }
+
+        /* --- Candle & Flame --- */
+        .candle {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 40px;
+            background: linear-gradient(to right, #e91e63, #f06292);
+            border-radius: 3px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 25px;
+            background: var(--flame);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 20px var(--flame);
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+        }
+
+        .smoke {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            width: 4px;
+            height: 20px;
+            background: rgba(255,255,255,0.4);
+            filter: blur(4px);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        /* --- Slicing Animation --- */
+        .sliced .cake-left {
+            transform: translateX(-60px) rotate(-15deg);
+        }
+        .sliced .cake-right {
+            transform: translateX(60px) rotate(15deg);
+        }
+        .sliced .flame { display: none; }
+        .sliced .smoke { animation: smokeUp 2s forwards; }
+
+        @keyframes smokeUp {
+            0% { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -100px) scale(3); }
+        }
+
+        .cake-parts {
+            display: flex;
+            position: relative;
+        }
+
+        .cake-half {
+            width: 100px;
+            height: 150px;
+            background: var(--cake-color);
+            border-radius: 10px 10px 0 0;
+            box-shadow: inset 0 -10px 0 var(--frosting);
+            transition: transform 1s ease;
+        }
+
+        /* --- Messages --- */
+        #message-box {
+            position: absolute;
+            top: 20%;
+            text-align: center;
+            width: 100%;
+            z-index: 20;
+            color: white;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        .msg {
+            font-size: 2.5rem;
+            font-family: 'Dancing Script', cursive;
+            margin: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            display: none;
+        }
+
+        .msg.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1.1);
+        }
+
+        /* --- Canvas --- */
+        #fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @media (max-width: 600px) {
+            .msg { font-size: 1.8rem; }
+            .cake-half { width: 75px; height: 120px; }
+            .candle { bottom: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks"></canvas>
+    
+    <div id="message-box">
+        <div id="m1" class="msg">🎉 Happy Birthday Ayesha! 🎉</div>
+        <div id="m2" class="msg">May your day be filled with love, joy & success! 💖</div>
+        <div id="m3" class="msg">Goodbye 👋 See you soon!</div>
+    </div>
+
+    <div id="cake-container" onclick="cutCake()">
+        <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke"></div>
+        </div>
+        <div class="cake-parts">
+            <div class="cake-half cake-left">
+                <div class="cake-layer"></div>
+            </div>
+            <div class="cake-half cake-right">
+                <div class="cake-layer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Falling Hearts Logic ---
+        const hearts = ['❤️', '💖', '💘', '💝', '💞', '💓'];
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.opacity = Math.random();
+            if(Math.random() > 0.8) heart.style.filter = 'drop-shadow(0 0 10px white)';
+            
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // --- Sequence Control ---
+        const cake = document.getElementById('cake-container');
+        
+        // Initial Appearance
+        setTimeout(() => {
+            cake.classList.add('show-cake');
+        }, 2000);
+
+        let cutPerformed = false;
+        function cutCake() {
+            if (cutPerformed) return;
+            cutPerformed = true;
+
+            cake.classList.add('sliced');
+            startFireworks();
+            
+            // Sequential Messages
+            setTimeout(() => showMessage('m1'), 1000);
+            setTimeout(() => { hideMessage('m1'); showMessage('m2'); }, 4000);
+            setTimeout(() => { hideMessage('m2'); showMessage('m3'); }, 7000);
+            setTimeout(() => { 
+                hideMessage('m3');
+                cake.style.opacity = '0';
+            }, 10000);
+        }
+
+        function showMessage(id) {
+            const el = document.getElementById(id);
+            el.classList.add('active');
+        }
+
+        function hideMessage(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('active');
+            setTimeout(() => el.style.display = 'none', 1000);
+        }
+
+        // --- Fireworks Canvas Logic ---
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.alpha = 1;
+                this.friction = 0.95;
+            }
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.01;
+            }
+        }
+
+        function spawnFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height * 0.5;
+            const color = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            for (let i = 0; i < 40; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        let fireworkTimer;
+        function startFireworks() {
+            fireworkTimer = setInterval(spawnFirework, 400);
+            animate();
+            setTimeout(() => clearInterval(fireworkTimer), 5000);
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                if (p.alpha <= 0) particles.splice(i, 1);
+                else {
+                    p.update();
+                    p.draw();
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>
